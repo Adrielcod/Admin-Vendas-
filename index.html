@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PerfumeLog - Gestão</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="slider" id="mainSlider">
+            <section class="screen" id="telaClientes">
+                <header>
+                    <h1>Meus Clientes</h1>
+                    <input type="text" id="searchClient" placeholder="Buscar cliente..." oninput="carregarClientes()">
+                </header>
+                <div id="listaClientes" class="content-list"></div>
+                <button class="fab" onclick="abrirModal('modalCliente')">+</button>
+            </section>
+
+            <section class="screen" id="telaFinanceiro">
+                <header><h1>Financeiro</h1></header>
+                <div class="stats-container">
+                    <div class="stat-card green"><h3>Recebido</h3><p id="totalRecebido">R$ 0,00</p></div>
+                    <div class="stat-card red"><h3>Pendente</h3><p id="totalPendente">R$ 0,00</p></div>
+                </div>
+                <h3>Resumo Geral</h3>
+                <div id="historicoGeral" class="content-list"></div>
+            </section>
+
+            <section class="screen" id="telaCalculadora">
+                <header><h1>Calculadora</h1></header>
+                <div class="calc-container">
+                    <div id="calcDisplay">0</div>
+                    <div class="calc-grid">
+                        <button onclick="calcInput('7')">7</button><button onclick="calcInput('8')">8</button><button onclick="calcInput('9')">9</button><button class="op" onclick="calcInput('/')">÷</button>
+                        <button onclick="calcInput('4')">4</button><button onclick="calcInput('5')">5</button><button onclick="calcInput('6')">6</button><button class="op" onclick="calcInput('*')">×</button>
+                        <button onclick="calcInput('1')">1</button><button onclick="calcInput('2')">2</button><button onclick="calcInput('3')">3</button><button class="op" onclick="calcInput('-')">-</button>
+                        <button onclick="calcInput('0')">0</button><button onclick="clearCalc()">C</button><button onclick="resCalc()">=</button><button class="op" onclick="calcInput('+')">+</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="modalCliente" class="modal"><div class="modal-content">
+        <h2>Novo Cliente</h2>
+        <input type="text" id="nomeCliente" placeholder="Nome (Obrigatório)">
+        <input type="text" id="endCliente" placeholder="Endereço (Opcional)">
+        <div class="modal-buttons"><button onclick="fecharModal('modalCliente')">Cancelar</button><button class="btn-main" onclick="salvarCliente()">Cadastrar</button></div>
+    </div></div>
+
+    <div id="modalDetalhes" class="modal"><div class="modal-content full">
+        <span class="close" onclick="fecharModal('modalDetalhes')">&times;</span>
+        <h2 id="detalheNome"></h2><p id="detalheEnd"></p>
+        <div class="divida-box">Total Devendo: <strong id="detalheDivida">R$ 0,00</strong></div>
+        <button class="btn-venda" onclick="abrirModal('modalVenda'); gerarParcelas();">+ Registrar Compra</button>
+        <button class="btn-del" onclick="deletarClienteAtual()">Deletar Cliente</button>
+        <h3>Histórico de Compras</h3>
+        <div id="historicoCliente"></div>
+    </div></div>
+
+    <div id="modalVenda" class="modal"><div class="modal-content">
+        <h2>Registrar Compra</h2>
+        <input type="text" id="vendaProduto" placeholder="Produto">
+        <input type="number" id="vendaValor" placeholder="Valor Total" oninput="gerarParcelas()">
+        <input type="number" id="vendaJuros" placeholder="Juros %" value="0">
+        <label>Parcelas:</label><select id="vendaParcelas"></select>
+        <textarea id="vendaDesc" placeholder="Descrição"></textarea>
+        <div class="modal-buttons"><button onclick="fecharModal('modalVenda')">Voltar</button><button class="btn-main" onclick="salvarVenda()">Confirmar</button></div>
+    </div></div>
+
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

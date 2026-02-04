@@ -1,0 +1,37 @@
+/* DESIGN GERAL */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background: #f8f9fa; overflow: hidden; color: #333; }
+
+/* SWIPE NAVEGAÇÃO */
+.app-container { width: 100vw; height: 100vh; overflow-x: scroll; scroll-snap-type: x mandatory; display: flex; scroll-behavior: smooth; }
+.slider { display: flex; width: 300vw; height: 100%; }
+.screen { width: 100vw; height: 100%; scroll-snap-align: start; padding: 20px; overflow-y: auto; position: relative; }
+
+/* CARDS E LISTAS */
+.client-card { background: white; padding: 15px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.client-card p { font-size: 0.8rem; color: #888; }
+.venda-item { background: #fff; border-left: 5px solid #ccc; padding: 10px; margin-top: 10px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.venda-item.pendente { border-left-color: #dc3545; }
+.venda-item.pago { border-left-color: #28a745; }
+
+/* FINANCEIRO */
+.stats-container { display: flex; gap: 10px; margin-bottom: 20px; }
+.stat-card { flex: 1; padding: 15px; border-radius: 12px; color: white; text-align: center; }
+.green { background: #28a745; }
+.red { background: #dc3545; }
+.divida-box { background: #fff5f5; padding: 15px; border-radius: 10px; text-align: center; margin: 15px 0; border: 1px solid #ffe3e3; }
+
+/* CALCULADORA */
+.calc-container { background: #222; padding: 20px; border-radius: 20px; color: white; }
+#calcDisplay { font-size: 2.5rem; text-align: right; margin-bottom: 20px; height: 60px; }
+.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.calc-grid button { padding: 15px; font-size: 1.2rem; border-radius: 10px; border: none; background: #444; color: white; }
+.calc-grid button.op { background: #f39c12; }
+
+/* BOTÕES E MODAIS */
+.fab { position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background: #1a73e8; color: white; border-radius: 50%; border: none; font-size: 30px; }
+.btn-main { background: #1a73e8; color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; cursor: pointer; }
+.btn-pagar { background: #28a745; color: white; border: none; padding: 8px; border-radius: 5px; margin-top: 5px; width: 100%; cursor: pointer; }
+.btn-del { background: none; color: #dc3545; border: none; width: 100%; margin-top: 15px; cursor: pointer; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; }
+.modal-content { background: white; padding: 20px; border-radius: 20px; width: 90%; max-height: 90vh; overflow-y: auto; position: relative; }
